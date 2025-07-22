@@ -28,8 +28,12 @@ func HomeHandler(w http.ResponseWriter, r *http.Request) {
 		internalServerError(w)
 		return
 	}
+	title, err := core.ProcessInput("ASCII Art Generator", "standard")
+	if err != nil {
+		internalServerError(w)
+	}
 
-	if err := tmpl.Execute(w, nil); err != nil {
+	if err := tmpl.Execute(w, title); err != nil {
 		log.Printf("Template execution error: %v", err)
 		internalServerError(w)
 	}
