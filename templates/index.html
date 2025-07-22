@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ASCII Art Web</title>
+    <style>
+        body {
+            background-color:rgb(233, 237, 243);
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        textarea {
+            background-color: rgb(211, 202, 192);
+            height: 100px;
+            padding: 10px;
+        }
+        .banner-options {
+            display: flex;
+            gap: 15px;
+        }
+        button {
+            color: white;
+            background-color: #4eb051;
+            padding: 10px 20px;
+            border-radius: 5px;
+            margin-top: 20px;
+            text-decoration: none;
+            border: none;
+        }
+        button:hover {
+            background-color: #5bcc5f;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>ASCII Art Generator</h1>
+    <form action="/ascii-art" method="POST">
+        <textarea name="text" placeholder="Enter your text here..." required></textarea>
+        
+        <div class="banner-options">
+            <label>
+                <input type="radio" name="banner" value="standard" checked>
+                Standard
+            </label>
+            <label>
+                <input type="radio" name="banner" value="shadow">
+                Shadow
+            </label>
+            <label>
+                <input type="radio" name="banner" value="thinkertoy">
+                Thinkertoy
+            </label>
+        </div>
+        
+        <button type="submit">Generate ASCII Art</button>
+    </form>
+</body>
+</html>
