@@ -31,11 +31,13 @@ func HomeHandler(w http.ResponseWriter, r *http.Request) {
 	title, err := core.ProcessInput("ASCII Art Generator", "standard")
 	if err != nil {
 		internalServerError(w)
+		return
 	}
 
 	if err := tmpl.Execute(w, title); err != nil {
 		log.Printf("Template execution error: %v", err)
 		internalServerError(w)
+		return
 	}
 }
 
@@ -63,6 +65,11 @@ func AsciiArtHandler(w http.ResponseWriter, r *http.Request) {
 		badRequestHandler(w, "Only ASCII characters are allowed")
 		return
 	}
+	title, err := core.ProcessInput("ASCII Art Result", "standard")
+	if err != nil {
+		internalServerError(w)
+		return
+	}
 
 	result, err := core.ProcessInput(text, banner)
 	if err != nil {
@@ -82,10 +89,12 @@ func AsciiArtHandler(w http.ResponseWriter, r *http.Request) {
 		Text   string
 		Banner string
 		Result string
+		Title  string
 	}{
 		Text:   text,
 		Banner: banner,
 		Result: result,
+		Title:  title,
 	}
 
 	if err := tmpl.Execute(w, data); err != nil {
