@@ -5,6 +5,7 @@ A web application that converts text to ASCII art using different banners (stand
 
 ## Authors
 Hussain Abdulrasool (habdulras)
+Leya Qaheri (lqaheri)
 
 ## Usage
 1. Clone the repository
